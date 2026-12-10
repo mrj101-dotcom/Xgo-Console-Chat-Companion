@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- Garland Console Chat Companion — v1.3.2 — single file, no external requests, works offline -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garland Console Chat Companion — PS / Xbox</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --navy:#0b1f3a; --navy2:#0e2a4e; --teal:#0f766e; --teal2:#14b8a6; --gold:#ffcd00; --bg:#f4f7fa; --card:#ffffff; --ink:#12233d; --muted:#5b6b7f; --line:#d7dee8; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5; }
+  header { padding: 16px; background: var(--navy); color: #fff; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 22px; margin: 0; }
+  header h1 span { color: var(--gold); }
+  .tag { background: var(--gold); color: #111; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 13px; }
+  .ver { background: var(--teal); color: #fff; padding: 2px 8px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+  .sub { background: var(--navy2); color: #cfe0f2; padding: 10px 16px; font-size: 16px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px 0; max-width: 760px; margin: 0 auto; }
+  .navbtn { background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 20px; padding: 8px 16px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .navbtn.active { background: var(--navy); color: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  #chatBox { background: var(--navy); color: #f2f2f2; border-radius: 12px; padding: 12px; height: 300px; overflow-y: auto; }
+  #chatBox p { margin: 8px 0; font-size: 18px; }
+  #chatBox p strong { color: var(--gold); }
+  body.console-mode #chatBox p { font-size: 24px; }
+  body.console-mode #chatBox { height: 380px; }
+  body.large-text { font-size: 20px; }
+  body.large-text #chatBox p { font-size: 21px; }
+  .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  button { padding: 12px 16px; font-size: 17px; cursor: pointer; border-radius: 8px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font-weight: bold; }
+  button.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #111; }
+  input[type="text"] { width: 70%; padding: 12px; font-size: 17px; border-radius: 8px; border: 2px solid var(--navy); background: #fff; color: var(--ink); }
+  #status { font-size: 16px; color: var(--muted); min-height: 22px; margin: 8px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .card h2 { font-size: 19px; margin: 0 0 8px; color: var(--navy); }
+  .card p, .card li { font-size: 17px; color: #333; }
+  label { font-size: 16px; }
+  .setting { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>🎮</span> Garland Console Chat Companion</h1>
+  <span class="tag">AUSSIE MADE</span>
+  <span class="ver">v1.3.2</span>
+</header>
+<div class="sub">Chat companion for console streamers — open on your phone or tablet while you play on PS / Xbox.</div>
+<nav aria-label="Screens">
+  <button type="button" class="navbtn active" data-screen="screen-chat" onclick="showScreen('screen-chat')">Chat</button>
+  <button type="button" class="navbtn" data-screen="screen-how" onclick="showScreen('screen-how')">How it works</button>
+  <button type="button" class="navbtn" data-screen="screen-settings" onclick="showScreen('screen-settings')">Settings</button>
+  <button type="button" class="navbtn" data-screen="screen-help" onclick="showScreen('screen-help')">Help &amp; Privacy</button>
+</nav>
+<main>
+  <section class="screen active" id="screen-chat">
+    <div id="chatBox" aria-label="Chat box"></div>
+    <div class="quick">
+      <button type="button" class="primary" data-reply="!hello">!hello</button>
+      <button type="button" data-reply="!gg">!gg</button>
+      <button type="button" data-reply="!shoutout CoolumCoastWalks">!shoutout</button>
+      <button type="button" data-reply="!raid ByronBayBen">!raid</button>
+      <button type="button" id="consoleModeBtn">Console mode: large text OFF</button>
+    </div>
+    <input id="chatInput" type="text" placeholder="Type a chat message…" aria-label="Type a chat message">
+    <button id="sendBtn" type="button" class="primary">Send</button>
+    <p id="status">Ready. Pick a quick reply, or type a message. Messages stay on this device.</p>
+  </section>
+
+  <section class="screen" id="screen-how">
+    <div class="card">
+      <h2>How it works on console</h2>
+      <ol>
+        <li>Stream from your PS5 / Xbox Series X|S to Twitch (see CONSOLE_SETUP.md).</li>
+        <li>Open this page on your phone or tablet, next to your TV.</li>
+        <li>Read chat here, tap a quick reply, or type your own message.</li>
+        <li>Turn on <strong>Console mode</strong> for large text you can read from the couch.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Try these</h2>
+      <p>Try: “hi”, “gg”, “I'm feeling sad”, “!song”, “!shoutout CoolumCoastWalks”, “what game is this”.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-settings">
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="setting"><button type="button" id="textSizeBtn" onclick="toggleTextSize()">Text size: Normal</button><span>Larger text for easier reading.</span></div>
+      <div class="setting"><button type="button" onclick="toggleConsoleMode()">Console mode: large text</button><span>Big text for reading from the couch.</span></div>
+      <div class="setting"><button type="button" class="gold" onclick="resetChat()">Reset chat</button><span>Clears the chat back to the opening messages.</span></div>
+      <p id="offlineStatus">Offline mode: on — everything works without internet.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-help">
+    <div class="card">
+      <h2>Help</h2>
+      <p><strong>Chat:</strong> tap a quick reply or type a message and press Send. Replies are instant.</p>
+      <p><strong>Console mode:</strong> turns on large text for the couch. <strong>Settings:</strong> text size, console mode and reset.</p>
+      <p>If someone in chat sounds distressed, the bot answers gently and suggests talking to a trusted person or a professional support service. It never gives medical advice. In immediate danger, call emergency services (000 in Australia).</p>
+    </div>
+    <div class="card">
+      <h2>Privacy</h2>
+      <p>No account, no tracking, no personal data collected. Everything runs on your device and nothing is sent anywhere. Works offline. Full details in README.md and PRIVACY.md.</p>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+// Garland Console Chat Companion — local only. No network, no account,
+// no real chat, no PlayStation / Xbox integration.
+var CHAT = [
+  { user: "BeachFan", text: "hi everyone!" },
+  { user: "CoastWalker", text: "lets gooo, great stream" },
+  { user: "SunnySide", text: "what game is this?" },
+  { user: "WaveRider", text: "gg, that was close!" },
+  { user: "GarlandFan", text: "I'm feeling a bit sad today" }
+];
+var box = document.getElementById("chatBox");
+var statusEl = document.getElementById("status");
+var inputEl = document.getElementById("chatInput");
+var consoleMode = false;
+var largeText = false;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("active", s.id === id); });
+  document.querySelectorAll(".navbtn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-screen") === id); });
+}
+function updateOffline() {
+  var el = document.getElementById("offlineStatus");
+  if (el) el.textContent = navigator.onLine ? "Online — but this app works fully offline too." : "Offline mode: on — everything works without internet.";
+}
+window.addEventListener("online", updateOffline);
+window.addEventListener("offline", updateOffline);
+function toggleTextSize() {
+  largeText = !largeText;
+  document.body.classList.toggle("large-text", largeText);
+  document.getElementById("textSizeBtn").textContent = "Text size: " + (largeText ? "Large" : "Normal");
+  statusEl.textContent = largeText ? "Large text on." : "Normal text size.";
+}
+function toggleConsoleMode() {
+  consoleMode = !consoleMode;
+  document.body.classList.toggle("console-mode", consoleMode);
+  document.getElementById("consoleModeBtn").textContent = "Console mode: large text " + (consoleMode ? "ON" : "OFF");
+  statusEl.textContent = consoleMode ? "Console mode ON — large text for reading from the couch." : "Console mode OFF.";
+}
+function resetChat() {
+  box.innerHTML = "";
+  CHAT.forEach(function (m) { addMessage(m.user, m.text); });
+  addMessage("GarlandBot", "Welcome! I'm GarlandBot. Tap a quick reply or type a message.");
+  statusEl.textContent = "Chat reset.";
+}
+function addMessage(user, text) {
+  var p = document.createElement("p");
+  var strong = document.createElement("strong");
+  strong.textContent = user + ": ";
+  p.appendChild(strong);
+  p.appendChild(document.createTextNode(text));
+  box.appendChild(p);
+  box.scrollTop = box.scrollHeight;
+}
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+// Own mind — canned replies, not a real mind or real feelings.
+// Empathy is checked FIRST, so "hi, I'm sad" gets a kind reply,
+// not a greeting. Never medical advice; distress is answered gently
+// and points to a real person. See PERSONALITY.md.
+function botReply(text) {
+  var t = text.toLowerCase();
+  // Distress first — always take this seriously, gently.
+  // This reply is fixed on purpose: it is never varied or joked with.
+  if (t.indexOf("want to die") !== -1 || t.indexOf("kill myself") !== -1 || t.indexOf("hurt myself") !== -1 || t.indexOf("self harm") !== -1 || t.indexOf("self-harm") !== -1 || t.indexOf("end it all") !== -1 || t.indexOf("don't want to be here") !== -1 || t.indexOf("dont want to be here") !== -1 || t.indexOf("emergency") !== -1) {
+    return "I'm really sorry you're feeling like that, and I'm glad you said something here. I'm only a chat helper — I can't help the way a real person can. Please reach out to a trusted person or a professional support service right now, and stay with someone if you can. If you are in immediate danger, call emergency services (000 in Australia). You matter, and you don't have to carry this alone.";
+  }
+  if (t.indexOf("sad") !== -1 || t.indexOf("down") !== -1 || t.indexOf("lonely") !== -1 || t.indexOf("depressed") !== -1 || t.indexOf("bad day") !== -1) {
+    return pick(["That sounds tough — take your time, you're welcome here. If it helps, talk to someone you trust.", "Aw, I'm sorry you're having a hard day. No rush at all — we're really glad you're here.", "Sorry to hear that. Bad days happen — you're welcome here, take all the time you need."]);
+  }
+  if (t.indexOf("stressed") !== -1 || t.indexOf("anxious") !== -1 || t.indexOf("worried") !== -1 || t.indexOf("overwhelmed") !== -1) {
+    return pick(["That sounds like a lot to carry right now — take a slow breath, you've got this, one step at a time.", "Yeah, that sounds really full-on. Breathe for a sec — one thing at a time, we're here with you.", "Oof, that's a lot. No pressure here — just take it slow, you've got this."]);
+  }
+  if (t.indexOf("frustrated") !== -1 || t.indexOf("angry") !== -1 || t.indexOf("annoyed") !== -1 || t.indexOf("fed up") !== -1) {
+    return pick(["I hear you — that sounds really frustrating. It's okay to feel that way. Take a moment, we're with you.", "Ugh, yeah, that's annoying. Fair enough to feel that way — take a breather, we're here.", "That'd frustrate anyone, honestly. Take a moment — no rush, we're with you."]);
+  }
+  if (t.indexOf("happy") !== -1 || t.indexOf("excited") !== -1 || t.indexOf("great news") !== -1 || t.indexOf("amazing day") !== -1) {
+    return pick(["That's wonderful — so glad to hear it! We're celebrating with you.", "Oh that's awesome! Love hearing that — we're all cheering with you.", "Yes! That's the good stuff. So happy for you!"]);
+  }
+  if (t.indexOf("!hello") !== -1) { return pick(["Hello! Welcome to the stream — glad you're here.", "Hi there! Good to see you.", "Hey, welcome in! Make yourself at home."]); }
+  if (t.indexOf("!gg") !== -1) { return pick(["GG! Well played, everyone.", "GG! That was a cracker.", "GG everyone — nice one!"]); }
+  if (t.indexOf("!song") !== -1) { return "Now playing: Coolum Coast — Morning Drive."; }
+  if (t.indexOf("!shoutout") !== -1) {
+    var name = text.split(/\s+/)[1] || "CoolumCoastWalks";
+    return "Go check out " + name + " — https://twitch.tv/" + name.replace(/[^A-Za-z0-9_]/g, "");
+  }
+  if (t.indexOf("!raid") !== -1) {
+    var rname = text.split(/\s+/)[1] || "ByronBayBen";
+    return "Raid time! Head over to https://twitch.tv/" + rname.replace(/[^A-Za-z0-9_]/g, "") + " and show them some love.";
+  }
+  if (t.indexOf("how are you") !== -1) { return pick(["Pretty good, thanks for asking! How's your day going?", "Doing great, thanks — how about you?", "Not bad at all! Thanks for asking. How are you doing today?"]); }
+  if (/\b(hi|hello|hey)\b/.test(t)) { return pick(["Hey! Welcome in — how's your day going?", "Hi! Good to see you.", "Hey there! Welcome in, make yourself at home."]); }
+  if (t.indexOf("what game") !== -1) { return "We're playing on PS5 / Xbox tonight — check the stream title for the game."; }
+  if (t.indexOf("when do you stream") !== -1 || t.indexOf("when are you live") !== -1) { return "We stream most evenings — check the channel page for times."; }
+  if (t.indexOf("gg") !== -1 || t.indexOf("lets go") !== -1 || t.indexOf("let's go") !== -1) { return pick(["Let's gooo!", "GG! That was a cracker.", "Woo! Love that energy!"]); }
+  if (t.indexOf("thank") !== -1) { return pick(["You're welcome — thanks for being here.", "Anytime! Glad you're here.", "Of course — thanks for hanging out with us!"]); }
+  return "Thanks for chatting! Type !hello, !gg, !song or !shoutout to try a quick reply.";
+}
+function sendChat(text) {
+  var trimmed = text.trim();
+  if (!trimmed) { statusEl.textContent = "Type a message first."; return; }
+  if (trimmed.length > 200) { statusEl.textContent = "Message is too long — 200 characters max."; return; }
+  addMessage("You", trimmed);
+  var reply = botReply(trimmed);
+  addMessage("GarlandBot", reply);
+  statusEl.textContent = "Reply sent instantly. Messages stay on this device.";
+}
+document.querySelectorAll("[data-reply]").forEach(function (btn) {
+  btn.addEventListener("click", function () { sendChat(btn.getAttribute("data-reply")); });
+});
+document.getElementById("sendBtn").addEventListener("click", function () {
+  sendChat(inputEl.value);
+  inputEl.value = "";
+});
+inputEl.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { sendChat(inputEl.value); inputEl.value = ""; }
+});
+document.getElementById("consoleModeBtn").addEventListener("click", function () { toggleConsoleMode(); });
+updateOffline();
+CHAT.forEach(function (m) { addMessage(m.user, m.text); });
+addMessage("GarlandBot", "Welcome! I'm GarlandBot. Tap a quick reply or type a message.");
+</script>
+</body>
+</html>

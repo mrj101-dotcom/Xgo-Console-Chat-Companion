@@ -1,0 +1,27 @@
+{
+  "console_mode": true,
+  "demo_chat": true,
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "large_text": true,
+  "note": "Demo only. No real keys, no PlayStation / Xbox Party Chat integration.",
+  "price_usd": 49,
+  "product": "Garland Console Chat Companion",
+  "quick_replies": [
+    "!hello",
+    "!gg",
+    "!shoutout",
+    "!raid",
+    "!song"
+  ],
+  "theme": {
+    "accent_gold": "#ffcd00",
+    "accent_teal": "#0f766e",
+    "background_navy": "#0b1f3a"
+  },
+  "version": "1.3.2"
+}
