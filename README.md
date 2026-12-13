@@ -1,4 +1,4 @@
-# Garland Console Chat Companion — PlayStation / Xbox
+# Xgo Console Chat Companion — PlayStation / Xbox
 
 **Price: US$19 one-off**
 
@@ -59,7 +59,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 
 ## Honest limits
 
-This is a starter template, not a console app and not a Twitch bot. It cannot read or post to real PlayStation or Xbox party chat, and it cannot connect to real Twitch chat without the buyer setting that up separately (see the Garland Stream Chatbot for a Twitch IRC connector). Buyers must test it with the demo data first.
+This is a starter template, not a console app and not a Twitch bot. It cannot read or post to real PlayStation or Xbox party chat, and it cannot connect to real Twitch chat without the buyer setting that up separately (see the Xgo Stream Chatbot for a Twitch IRC connector). Buyers must test it with the demo data first.
 
 
 ## What's new in v1.3.0
